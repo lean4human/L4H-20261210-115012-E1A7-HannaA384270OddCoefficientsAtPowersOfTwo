@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-115012-E1A7-HannaA384270OddCoefficientsAtPowersOfTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "OEIS A384270 has ordinary generating series $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$. Show that for every positive integer $n$, its coefficient $a(n)=[x^n]A(x)$ is odd if and only if $n=2^k$ for some integer $k\\ge 0$. For the formal target, show that the defining identity admits a normalized integral series and that the parity assertion holds for every such series.",
+          "title": "Hanna’s parity conjecture for OEIS A384270",
+          "value": "The conjecture specifies exactly which degrees survive when the entire generating series is reduced modulo two."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ 为 OEIS A384270 的普通生成函数。证明对每个正整数 $n$，系数 $a(n)=[x^n]A(x)$ 为奇数当且仅当存在非负整数 $k$ 使 $n=2^k$。形式目标同时要求归一化的整系数级数存在，并要求每个这样的级数都满足上述奇偶性结论。",
+          "title": "Hanna 的 OEIS A384270 奇偶性猜想",
+          "value": "该猜想精确刻画了生成函数模二约化后的非零系数下标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A384270. COMMENTS, second paragraph. The entry name gives the quotient, and OFFSET, EXAMPLE, and the PARI program specify the starting index and normalization.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A384270. The cited TrureTuring development proves the conjecture for every positive index and establishes existence and uniqueness of the normalized integral generating series.",
+        "revision": "535d56b93a4c92fd2b30a6c32e823dc8cdd145f7",
+        "sha256": "666bb2b60286b58e1f74a0c0b48957a063ccd734bb0450cf4ab79c24fe5d2b35"
+      },
+      "state": "preparing",
+      "target_digest": "34549384e785ee4008d4f0d702ed4850c9dcbf9f7c60f71bd4738d5fc78c75f4"
+    }
+  }
 }
