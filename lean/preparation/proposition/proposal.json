@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "OEIS A384270 has ordinary generating series $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$. Show that for every positive integer $n$, its coefficient $a(n)=[x^n]A(x)$",
+      "id": "integral-coefficients",
+      "lean_fragment": "(A : PowerSeries ℤ) : Prop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalization is $A(0)=0$ and $[x]A(x)=1$.",
+      "id": "normalization",
+      "lean_fragment": "  constantCoeff A = 0 ∧\n  coeff 1 A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)\\,A\\bigl(x^3+3xA(x)^3\\bigr)=A\\bigl(x^4+4xA(x)^4\\bigr).\n$$",
+      "id": "generating-identity",
+      "lean_fragment": "  A * A.subst (X ^ 3 + 3 * X * A ^ 3) =\n    A.subst (X ^ 4 + 4 * X * A ^ 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the defining identity admits a normalized integral series",
+      "id": "normalized-existence",
+      "lean_fragment": "(∃ A : PowerSeries ℤ, hannaA384270IsGeneratingSeries A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $n$, its coefficient $a(n)=[x^n]A(x)$ is odd if and only if $n=2^k$ for some integer $k\\ge 0$. For the formal target, show that the defining identity admits a normalized integral series and that the parity assertion holds for every such series.",
+      "id": "positive-index-parity",
+      "lean_fragment": "  ∀ A : PowerSeries ℤ, hannaA384270IsGeneratingSeries A →\n    ∀ n : ℕ, 1 ≤ n → (Odd (coeff n A) ↔ ∃ k : ℕ, n = 2 ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-535d56b93a4c92fd2b30a6c32e823dc8cdd145f7",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the existence of a normalized integral series explicit and asserts both parity implications for every such series at every positive index.",
+      "credit": "Paul D. Hanna is credited for the conjecture in COMMENTS, paragraph 2 of OEIS A384270. The AUTHOR field dates the entry to 10 July 2025. The fixed TrureTuring development supplies the subsequent formal proof.",
+      "motivation": "The sequence is defined implicitly by cubic and quartic substitutions. The conjecture describes the complete support of the generating series after coefficientwise reduction modulo two.",
+      "statement": "OEIS A384270 has ordinary generating series $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$. Show that for every positive integer $n$, its coefficient $a(n)=[x^n]A(x)$ is odd if and only if $n=2^k$ for some integer $k\\ge 0$. For the formal target, show that the defining identity admits a normalized integral series and that the parity assertion holds for every such series.",
+      "title": "Hanna’s parity conjecture for OEIS A384270"
+    },
+    "zh": {
+      "contribution": "形式目标显式要求归一化整系数级数存在，并对每个这样的级数及其每个正整数下标断言奇偶刻画的两个方向。",
+      "credit": "猜想归于 Paul D. Hanna，见 OEIS A384270 的 COMMENTS 第 2 段。AUTHOR 栏标明条目日期为 2025 年 7 月 10 日。后续形式化解答引自固定版本的 TrureTuring。",
+      "motivation": "这个数列由三次与四次代入给出的隐式方程定义。猜想精确刻画了生成级数逐项模二约化后仍然非零的次数。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ 为 OEIS A384270 的普通生成函数。证明对每个正整数 $n$，系数 $a(n)=[x^n]A(x)$ 为奇数当且仅当存在非负整数 $k$ 使 $n=2^k$。形式目标同时要求归一化的整系数级数存在，并要求每个这样的级数都满足上述奇偶性结论。",
+      "title": "Hanna 的 OEIS A384270 奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-115012-E1A7-HannaA384270OddCoefficientsAtPowersOfTwo",
+  "review_scope": {
+    "boundary_cases": "Degree zero is fixed by normalization and lies outside the conjecture. The linear coefficient equals one, so n = 1 is included as the power 2^0. The source starts at one.",
+    "correspondence": {
+      "conclusion": "The left conjunct asserts existence of a normalized integral solution. The right conjunct gives Odd (coeff n A) if and only if n equals 2^k for a natural exponent, for every normalized solution and each positive natural index.",
+      "correspondence": "Cross multiplication gives the source product identity. The denominator has leading monomial x^3 with coefficient one. The fixed generating_equation gives existence and generating_unique identifies the solutions with one integral series, so the universal quantifier preserves the source scope.",
+      "definitions": "The ordinary generating series is a formal series over the integers, with a(n) the coefficient at degree n and x the formal variable. The target represents these using PowerSeries ℤ, coeff n A, and X.",
+      "hypotheses": "EXAMPLE starts with x and PROG seeds [0, 1], giving constant coefficient zero and linear coefficient one. The entry name and PARI recurrence identify the quartic numerator and cubic denominator used in the cross-multiplied equation.",
+      "reviewer": "site-review-mpJWyNuNn2pQya5BRJvFqpvSBToFQTzsFpWXMDTjpMc",
+      "scope": "The two implications are one equivalence in the OEIS comment. Construction is an explicit formalization obligation in the frozen README, and uniqueness justifies the correspondence with the single OEIS sequence. Other passages are comparisons, examples, or a separately credited stated formula.",
+      "source_statement": "OEIS A384270 COMMENTS paragraph 2 states that a(n) is odd exactly at indices 2^k for k >= 0. OFFSET starts the sequence at one. The frozen README translates that assertion into a proof request."
+    },
+    "dependencies": "The frozen statement imports Mathlib for formal power series, integer oddness, and natural powers. The independent correspondence uses the original OEIS entry and the fixed TrureTuring existence, uniqueness, and parity declarations.",
+    "domains": "A belongs to the integer formal power series ring. The index n is a natural number with 1 ≤ n, and the exponent k is a natural number, including zero. Oddness is evaluated on integer coefficients.",
+    "nonvacuity": "The existential conjunct demands an actual series satisfying all three requirements. The fixed upstream generatingSeries satisfies them by generating_equation, and uniqueness identifies the series whose coefficients are under discussion.",
+    "preparer": "site-publication-535d56b93a4c92fd2b30a6c32e823dc8cdd145f7",
+    "reviewer": "site-review-mpJWyNuNn2pQya5BRJvFqpvSBToFQTzsFpWXMDTjpMc",
+    "source_sha256": "666bb2b60286b58e1f74a0c0b48957a063ccd734bb0450cf4ab79c24fe5d2b35",
+    "target_digest": "34549384e785ee4008d4f0d702ed4850c9dcbf9f7c60f71bd4738d5fc78c75f4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A384270. COMMENTS, second paragraph. The entry name gives the quotient, and OFFSET, EXAMPLE, and the PARI program specify the starting index and normalization.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A384270. The cited TrureTuring development proves the conjecture for every positive index and establishes existence and uniqueness of the normalized integral generating series.",
+    "revision": "535d56b93a4c92fd2b30a6c32e823dc8cdd145f7",
+    "sha256": "666bb2b60286b58e1f74a0c0b48957a063ccd734bb0450cf4ab79c24fe5d2b35"
+  },
+  "source_digest": "666bb2b60286b58e1f74a0c0b48957a063ccd734bb0450cf4ab79c24fe5d2b35",
+  "sources": {
+    "README.md": {
+      "sha256": "666bb2b60286b58e1f74a0c0b48957a063ccd734bb0450cf4ab79c24fe5d2b35"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef hannaA384270IsGeneratingSeries (A : PowerSeries ℤ) : Prop :=\n  constantCoeff A = 0 ∧\n  coeff 1 A = 1 ∧\n  A * A.subst (X ^ 3 + 3 * X * A ^ 3) =\n    A.subst (X ^ 4 + 4 * X * A ^ 4)\n\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℤ, hannaA384270IsGeneratingSeries A) ∧\n  ∀ A : PowerSeries ℤ, hannaA384270IsGeneratingSeries A →\n    ∀ n : ℕ, 1 ≤ n → (Odd (coeff n A) ↔ ∃ k : ℕ, n = 2 ^ k)\n",
+    "state": "preparing",
+    "target_digest": "34549384e785ee4008d4f0d702ed4850c9dcbf9f7c60f71bd4738d5fc78c75f4"
+  },
+  "target_id": "proposition"
+}

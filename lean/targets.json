@@ -24,6 +24,30 @@
           "value": "该猜想精确刻画了生成函数模二约化后的非零系数下标。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is fixed by normalization and lies outside the conjecture. The linear coefficient equals one, so n = 1 is included as the power 2^0. The source starts at one.",
+        "correspondence": {
+          "conclusion": "The left conjunct asserts existence of a normalized integral solution. The right conjunct gives Odd (coeff n A) if and only if n equals 2^k for a natural exponent, for every normalized solution and each positive natural index.",
+          "correspondence": "Cross multiplication gives the source product identity. The denominator has leading monomial x^3 with coefficient one. The fixed generating_equation gives existence and generating_unique identifies the solutions with one integral series, so the universal quantifier preserves the source scope.",
+          "definitions": "The ordinary generating series is a formal series over the integers, with a(n) the coefficient at degree n and x the formal variable. The target represents these using PowerSeries ℤ, coeff n A, and X.",
+          "hypotheses": "EXAMPLE starts with x and PROG seeds [0, 1], giving constant coefficient zero and linear coefficient one. The entry name and PARI recurrence identify the quartic numerator and cubic denominator used in the cross-multiplied equation.",
+          "reviewer": "site-review-mpJWyNuNn2pQya5BRJvFqpvSBToFQTzsFpWXMDTjpMc",
+          "scope": "The two implications are one equivalence in the OEIS comment. Construction is an explicit formalization obligation in the frozen README, and uniqueness justifies the correspondence with the single OEIS sequence. Other passages are comparisons, examples, or a separately credited stated formula.",
+          "source_statement": "OEIS A384270 COMMENTS paragraph 2 states that a(n) is odd exactly at indices 2^k for k >= 0. OFFSET starts the sequence at one. The frozen README translates that assertion into a proof request."
+        },
+        "dependencies": "The frozen statement imports Mathlib for formal power series, integer oddness, and natural powers. The independent correspondence uses the original OEIS entry and the fixed TrureTuring existence, uniqueness, and parity declarations.",
+        "domains": "A belongs to the integer formal power series ring. The index n is a natural number with 1 ≤ n, and the exponent k is a natural number, including zero. Oddness is evaluated on integer coefficients.",
+        "evidence": {
+          "audit_sha256": "a963e2c29e113fab4bf52e3026a56d2a54d97cd56514559500a032f07dadd46d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "63586fbd12f31c51be44a8d0901ee3da7d049375937ad9774dd4e413b31bbda9"
+        },
+        "nonvacuity": "The existential conjunct demands an actual series satisfying all three requirements. The fixed upstream generatingSeries satisfies them by generating_equation, and uniqueness identifies the series whose coefficients are under discussion.",
+        "preparer": "site-publication-535d56b93a4c92fd2b30a6c32e823dc8cdd145f7",
+        "reviewer": "site-review-mpJWyNuNn2pQya5BRJvFqpvSBToFQTzsFpWXMDTjpMc",
+        "source_sha256": "666bb2b60286b58e1f74a0c0b48957a063ccd734bb0450cf4ab79c24fe5d2b35",
+        "target_digest": "34549384e785ee4008d4f0d702ed4850c9dcbf9f7c60f71bd4738d5fc78c75f4"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "535d56b93a4c92fd2b30a6c32e823dc8cdd145f7",
         "sha256": "666bb2b60286b58e1f74a0c0b48957a063ccd734bb0450cf4ab79c24fe5d2b35"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "34549384e785ee4008d4f0d702ed4850c9dcbf9f7c60f71bd4738d5fc78c75f4"
     }
   }

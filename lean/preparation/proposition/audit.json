@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero in Lean exists as a formal coefficient and is set to zero. Degree one is the first OEIS sequence index.",
+      "clause": "integral-coefficients",
+      "conclusion": "The integer coefficient named a(n) in the entry is the argument of Odd in the target, with no coercion to a real or analytic series.",
+      "definitions": "PowerSeries ℤ represents ℤ[[x]], X is its formal variable, and coeff n A computes the degree-n coefficient written [x^n]A(x).",
+      "dependencies": "The entry name identifies an ordinary generating function, OFFSET starts at one, and EXAMPLE displays the powers with integer coefficients.",
+      "hypotheses": "The missing degree-zero term matches constantCoeff A = 0. The coefficient of x is fixed by the separate normalization clause.",
+      "nonvacuity": "The canonical upstream generatingSeries is defined as mk a, and generating_equation supplies its normalization and identity.",
+      "quantifiers": "The displayed ordinary series ranges over positive degrees. Lean uses natural degree indices and applies the parity quantifier at 1 ≤ n.",
+      "scope_and_credit": "This is the coefficient convention of Hanna’s A384270. The fixed Lean development supplies its formal realization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient at degree zero is normalized to zero, and the coefficient at degree one is one and supplies the first odd term.",
+      "clause": "normalization",
+      "conclusion": "The target requires a zero constant coefficient and unit linear coefficient as part of the generating-series predicate.",
+      "definitions": "A(0) is constantCoeff A and [x]A(x) is coeff 1 A, both evaluated in the integers.",
+      "dependencies": "EXAMPLE in the OEIS entry gives the leading x and PROG initializes the coefficient list with [0, 1].",
+      "hypotheses": "The absence of a constant term and the leading x in EXAMPLE agree with the PARI seed [0, 1] and fix the two equalities.",
+      "nonvacuity": "The fixed generating_equation declaration proves both coefficient equalities for its witness as well as the defining product identity.",
+      "quantifiers": "The two coefficient equalities are conjoined for the same series A, both for the existence witness and for each series in the parity implication.",
+      "scope_and_credit": "These equalities recover the normalization of Hanna’s series. They supply the definition used in the single parity conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cubic denominator has constant coefficient zero and is a nonunit with leading coefficient one at degree three. The equality is expressed as a product in ℤ[[x]].",
+      "clause": "generating-identity",
+      "conclusion": "Multiplying the OEIS quotient by its cubic denominator gives the Lean equality, with coefficients and exponents 3 and 4 in their original positions.",
+      "definitions": "X is the formal variable. The cubic expression is substituted into A in the factor multiplying A, and the quartic expression is substituted into A on the right.",
+      "dependencies": "The OEIS name and EXAMPLE show the quotient, and the PARI code subtracts A times the cubic composition from the quartic composition.",
+      "hypotheses": "Both substitution arguments have zero constant coefficient because each summand has a factor X. The given normalization fixes the denominator’s leading term to x^3.",
+      "nonvacuity": "The fixed generating_equation theorem provides a normalized integral instance of exactly this product identity.",
+      "quantifiers": "The identity is an equality of whole formal series in the same A, required for the witness and for every series subject to the parity claim.",
+      "scope_and_credit": "The equality formalizes the definition used in Hanna’s OEIS entry. The fixed development proves it for generatingSeries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness has a zero constant coefficient and a linear coefficient equal to one, so it is nonzero and begins at degree one.",
+      "clause": "normalized-existence",
+      "conclusion": "The frozen README explicitly asks that the defining equation admit a normalized integral series, and the target has that existential conjunct.",
+      "definitions": "A witness satisfies hannaA384270IsGeneratingSeries, which unfolds to two coefficient equalities and one formal-series identity.",
+      "dependencies": "The OEIS entry describes a specified series with initial terms and a generating program. The fixed upstream generating_equation certifies its existence formally.",
+      "hypotheses": "All three requirements apply jointly to the witness. A zero series fails the required linear coefficient.",
+      "nonvacuity": "The fixed canonical series gives a witness via generating_equation. This is an independent witness for the hypotheses of the parity assertion.",
+      "quantifiers": "The first conjunct binds one series A existentially over PowerSeries ℤ and is independent of the universal parity conjunct.",
+      "scope_and_credit": "Existence is an explicit obligation of the formalization. Hanna’s stated conjecture gives the parity characterization for the sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index n = 0 is outside the source range. The exponent k = 0 is allowed and gives n = 1, whose coefficient is one by normalization.",
+      "clause": "positive-index-parity",
+      "conclusion": "The Lean biconditional proves both implications in the single OEIS conjecture, and generating_unique transfers the assertion from the canonical series to all witnesses.",
+      "definitions": "The coefficient is coeff n A, an integer. The power is a natural power of two, and Odd is applied to the coefficient.",
+      "dependencies": "COMMENTS paragraph 2 and OFFSET give the exact index assertion. The fixed generating_unique and hanna_conjecture cover transfer and both parity directions.",
+      "hypotheses": "Only the frozen generating-series predicate and the index bound precede the equivalence. The predicate imposes the three defining conditions from the assumptions.",
+      "nonvacuity": "Existence of a normalized series is a separate conjunct with the fixed generatingSeries as witness. The universal assertion therefore applies to an actual series.",
+      "quantifiers": "Lean quantifies over each normalized A and every natural n with 1 ≤ n. A power-of-two index has an existential natural exponent k.",
+      "scope_and_credit": "Paul D. Hanna proposed the unbounded parity conjecture in A384270. The cited TrureTuring declaration proves it at every positive degree.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "63586fbd12f31c51be44a8d0901ee3da7d049375937ad9774dd4e413b31bbda9",
+  "repository": "lean4human/L4H-20261210-115012-E1A7-HannaA384270OddCoefficientsAtPowersOfTwo",
+  "reviewer_operation": "site-review-mpJWyNuNn2pQya5BRJvFqpvSBToFQTzsFpWXMDTjpMc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README specifies integral coefficients, normalization, the defining product identity, existence, and an unbounded parity equivalence. The five clauses cover those obligations and their domains. The OEIS entry has a single conjecture in COMMENTS paragraph 2, with both implications in the same sentence. The preceding Catalan comparison, the credited asymptotic in FORMULA, related-series examples, and the external cross-reference do not ask independent questions. The formal existence obligation and the fixed uniqueness declaration justify using all normalized integral solutions for the single series of the entry.",
+  "source_digest": "666bb2b60286b58e1f74a0c0b48957a063ccd734bb0450cf4ab79c24fe5d2b35",
+  "target_id": "proposition"
+}
